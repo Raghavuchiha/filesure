@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Validate CIN and LLPIN identifiers in bulk with FileSure.">
+    <title>FileSure | CIN &amp; LLPIN Validator</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <a href="/" class="logo">▦ FILESURE</a>
+        <span class="nav-label">CIN &amp; LLPIN Validator</span>
+    </header>
+
+    <main class="main-container">
+        <section class="hero">
+            <span class="eyebrow">COMPANY IDENTIFIER VALIDATION</span>
+            <h1>Validate company identifiers, <span>with confidence.</span></h1>
+            <p>Check CIN and LLPIN formats in bulk. Get validation results, error explanations, decoded CIN information and available company records.</p>
+        </section>
+
+        <section class="validator-card">
+            <div class="card-heading">
+                <h2>Validate identifiers</h2>
+                <span class="format-label">CIN / LLPIN</span>
+            </div>
+            <label for="identifiers">Enter identifiers</label>
+            <textarea id="identifiers" placeholder="L17110MH1973PLC019786&#10;AAA-1234&#10;Enter one identifier per line..." spellcheck="false"></textarea>
+            <div class="input-footer"><span>One identifier per line · Maximum 500</span></div>
+            <button id="validateBtn" type="button">
+                <span id="buttonText">Validate Identifiers</span>
+                <span id="loader" class="loader hidden"></span>
+            </button>
+            <p id="message" class="message" aria-live="polite"></p>
+        </section>
+
+        <section id="resultsSection" class="results-section hidden">
+            <div class="results-heading">
+                <div>
+                    <span class="eyebrow">VALIDATION REPORT</span>
+                    <h2>Results</h2>
+                </div>
+            </div>
+            <div class="summary-grid">
+                <div class="summary-card"><span>Total identifiers</span><strong id="totalCount">0</strong></div>
+                <div class="summary-card"><span>Valid</span><strong id="validCount" class="valid-text">0</strong></div>
+                <div class="summary-card"><span>Invalid</span><strong id="invalidCount" class="invalid-text">0</strong></div>
+            </div>
+            <div id="resultsList" class="results-list"></div>
+        </section>
+
+        <footer>
+            <p>FileSure validates identifier formats. Company information is supplementary data from data.gov.in and is not a live MCA verification.</p>
+        </footer>
+    </main>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
