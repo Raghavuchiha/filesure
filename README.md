@@ -1,118 +1,109 @@
 # 🔍 FileSure — CIN & LLPIN Validator
 
-\<p align="center">   \<b>Validate. Decode. Verify.\</b>   \<br/>   A lightweight bulk identifier validation tool built with FastAPI.   \<br/>\<br/>   \<a href="[https://filesure-t50y.onrender.com](https://filesure-t50y.onrender.com)">🌐 Live Demo\</a> ·   \<a href="[https://github.com/Raghavuchiha/filesure](https://github.com/Raghavuchiha/filesure)">💻 Source Code\</a> ·   \<a href="[https://filesure-t50y.onrender.com/docs](https://filesure-t50y.onrender.com/docs)">📚 API Documentation\</a> \</p>
+<p align="center">
+  <strong>Validate. Decode. Verify.</strong><br>
+  A lightweight bulk identifier validation tool built with FastAPI.
+  <br><br>
+  <a href="https://filesure-api.vercel.app/">🌐 Live Demo</a> ·
+  <a href="https://filesure-api.vercel.app/docs">📚 API Docs</a> ·
+  <a href="https://github.com/Raghavuchiha/filesure">💻 GitHub Repository</a>
+</p>
 
 ---
 
 ## ⚡ What is FileSure?
 
-**FileSure** is a web-based validation tool designed to simplify the process of validating Corporate Identification Numbers (CIN) and Limited Liability Partnership Identification Numbers (LLPIN).
+**FileSure** is a web-based tool for validating Corporate Identification Numbers (CIN) and Limited Liability Partnership Identification Numbers (LLPIN).
 
-Instead of manually checking identifiers one by one, FileSure allows users to submit multiple identifiers simultaneously, validates their structure, and decodes important information embedded within valid CINs.
+Instead of checking identifiers one at a time, users can submit a batch, validate the identifier formats, and decode the information contained in valid CINs. FileSure also supports supplementary company-data lookup through the Government of India's [data.gov.in](https://data.gov.in/) platform.
 
-It also supports supplementary company-data lookup through the Government of India's [data.gov.in](https://data.gov.in/) platform.
-
-Built with Python and FastAPI, FileSure focuses on simplicity, structured validation, and practical API integration.
+The project is built with Python and FastAPI, with a lightweight browser-based interface.
 
 ## ✨ Features
 
-| Feature                    | Description                                               |
-| -------------------------- | --------------------------------------------------------- |
-| 📦 Bulk Validation         | Validate up to 500 identifiers in one request             |
-| 🏢 CIN Validation          | Check CIN structure and format                            |
-| 🤝 LLPIN Validation        | Validate the currently implemented LLPIN format           |
-| 🔓 CIN Decoder             | Extract meaningful information from CIN                   |
-| 🌍 State Identification    | Identify the registered state from the CIN                |
-| 📅 Incorporation Year      | Extract the company's incorporation year                  |
-| 🏷️ Company Classification | Identify company classification                           |
-| 🔎 Company Lookup          | Fetch supplementary company records using data.gov.in     |
-| 🔄 Duplicate Handling      | Preserve duplicate identifiers in results                 |
-| ⚡ REST API                 | Access validation functionality through FastAPI endpoints |
+| Feature | Description |
+|---|---|
+| 📦 Bulk validation | Process up to 500 identifiers in one request |
+| 🏢 CIN validation | Check the structure and format of CINs |
+| 🤝 LLPIN validation | Check the currently implemented LLPIN format |
+| 🔍 CIN decoder | Extract the fields encoded in a CIN |
+| 🌍 State identification | Decode the state code |
+| 📅 Incorporation year | Extract the year component |
+| 🏷️ Company classification | Decode the company classification |
+| 🔎 Company-data lookup | Retrieve supplementary company records through data.gov.in |
+| 🔄 Duplicate handling | Preserve duplicate identifiers in the submitted batch |
+| ⚡ REST API | Use validation through a FastAPI endpoint |
 
-## 🧠 How Does It Work?
+## 🧭 How it works
 
-FileSure follows a straightforward validation and enrichment pipeline.
+1. **Input:** The user submits one or more CIN/LLPIN identifiers.
+2. **Normalize:** Input is trimmed and converted to uppercase; blank lines are ignored.
+3. **Validate:** The application checks each identifier against its implemented format rules.
+4. **Decode:** Valid CINs are split into their component fields.
+5. **Lookup:** Where configured, a format-valid CIN can be sent to the external company-data source.
+6. **Return results:** Format validation and company lookup are reported separately.
 
-1. **Input:** Users submit CIN or LLPIN identifiers through the web interface.
-2. **Normalization:** Whitespace is removed and identifiers are converted to uppercase.
-3. **Validation:** The application checks identifier structure and format.
-4. **Decoding:** Valid CINs are broken down into their individual components.
-5. **Company Lookup:** Format-valid CINs can be submitted to the external company-data API.
-6. **Results:** Validation and company lookup results are returned separately.
+### Understanding a CIN
 
-### CIN Structure
-
-A Corporate Identification Number consists of 21 characters.
-
-Example:
+A CIN contains 21 characters. For example:
 
 `L17110MH1973PLC019786`
 
-| Component | Value  | Meaning                |
-| --------- | ------ | ---------------------- |
-| 1         | L      | Listing Status         |
-| 2–6       | 17110  | Industry Code          |
-| 7–8       | MH     | State Code             |
-| 9–12      | 1973   | Incorporation Year     |
-| 13–15     | PLC    | Company Classification |
-| 16–21     | 019786 | Registration Number    |
+| Characters | Example | Meaning |
+|---|---|---|
+| 1 | L | Listing status |
+| 2–6 | 17110 | Industry code |
+| 7–8 | MH | State code |
+| 9–12 | 1973 | Incorporation year |
+| 13–15 | PLC | Company classification |
+| 16–21 | 019786 | Registration number |
 
-## 🏗️ Technology Stack
+## 🏗️ Technology stack
 
-| Technology      | Purpose                           |
-| --------------- | --------------------------------- |
-| Python 3.11     | Core programming language         |
-| FastAPI         | Backend framework and REST API    |
-| HTML            | Frontend structure                |
-| CSS             | User interface styling            |
-| JavaScript      | Frontend interactions             |
-| data.gov.in API | Supplementary company information |
-| Pytest          | Automated testing                 |
-| Uvicorn         | ASGI application server           |
+| Technology | Role |
+|---|---|
+| Python 3.11 | Core language |
+| FastAPI | Backend and REST API |
+| HTML, CSS, JavaScript | Browser interface |
+| data.gov.in API | Supplementary company-data lookup |
+| Pytest | Automated tests |
+| Uvicorn | Local ASGI server |
 
-## 🖥️ Application Preview
+## 🌐 Live application
 
-\<!-- Add your actual application screenshot here -->
+- **Web app:** [filesure-api.vercel.app](https://filesure-api.vercel.app/)
+- **Interactive API documentation:** [filesure-api.vercel.app/docs](https://filesure-api.vercel.app/docs)
 
-\<p align="center">
-&#x20; \<img src="screenshots/filesure-dashboard.png" alt="FileSure Dashboard" width="90%">
-\</p>
+## 🔌 API reference
 
-## 🔌 API Reference
-
-### Validate Identifiers
+### Validate identifiers
 
 `POST /api/validate`
 
-**Request Body:**
+Example request:
 
 ```json
 {
   "identifiers": [
     "L17110MH1973PLC019786",
-    "AAA-1234",
     "INVALID123"
   ]
 }
 ```
 
-The API processes the submitted identifiers and returns structured validation results, including decoded CIN fields and supplementary lookup information where available.
+The endpoint returns validation results for the submitted identifiers, including decoded CIN fields and supplementary lookup information when available.
 
-### Health Check
+### Health check
 
 `GET /health`
 
-Checks whether the application is running.
+Returns the application's health status.
 
-### Interactive API Documentation
+### Interactive documentation
 
-FastAPI automatically provides interactive API documentation:
+FastAPI's Swagger UI is available at `/docs`.
 
-`/docs`
-
-## 🚀 Getting Started
-
-Want to run FileSure locally? Follow these steps.
+## 🚀 Run locally
 
 ### 1. Clone the repository
 
@@ -121,103 +112,84 @@ git clone https://github.com/Raghavuchiha/filesure.git
 cd filesure
 ```
 
-### 2. Create a virtual environment
+### 2. Create and activate a virtual environment
+
+Windows PowerShell:
 
 ```powershell
 py -3.11 -m venv .venv
-```
-
-### 3. Activate the environment
-
-```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-### 4. Install dependencies
+### 3. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 5. Configure environment variables
+### 4. Configure the environment
+
+Copy the example environment file:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Add your data.gov.in API key inside `.env`:
+Add your data.gov.in API key to `.env` if you want to use the company-data lookup:
 
 ```env
 DATA_GOV_IN_API_KEY=your_actual_api_key
 ```
 
-**Important:** Never upload your `.env` file or API key to GitHub.
+Keep the real `.env` file and API key out of version control.
 
-### 6. Run the application
+### 5. Start the application
 
 ```bash
 uvicorn app.main:app --reload
 ```
 
-Open the application:
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000). Local API documentation is available at [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs).
 
-`http://127.0.0.1:8000`
-
-API documentation:
-
-`http://127.0.0.1:8000/docs`
-
-## 🧪 Testing
-
-FileSure includes automated API tests.
-
-Run the test suite:
+## 🧪 Run tests
 
 ```bash
 pytest -q
 ```
 
-External company lookup requests are mocked during testing, so tests do not depend on the availability of data.gov.in.
+External company-lookup requests are mocked in the automated tests, so the test suite does not depend on the availability of data.gov.in.
 
-## 🔐 Security & Validation Notes
+## ⚠️ Validation notes and limitations
 
-A few things worth understanding:
-
-- A format-valid CIN does not guarantee that a company is currently registered or active.
-- Company lookup is supplementary information from data.gov.in, not live MCA verification.
-- State-code and company-classification mappings are working dictionaries and may not be exhaustive.
-- The implemented LLPIN validation pattern should not be treated as an exhaustive official MCA specification.
+- A format-valid CIN does not prove that a company is legally registered, active, or compliant.
+- Company-data lookup is supplementary and depends on the external data.gov.in source; it is not live MCA verification.
+- State-code and company-classification mappings may not cover every possible value.
+- The LLPIN rule implemented in this project should not be treated as a complete official MCA specification.
 - The incorporation-year check is a plausibility check.
-- Industry codes are checked for five-digit structure; no NIC-code mapping is performed.
+- The industry component is checked for its five-digit structure; the application does not perform a full NIC-code mapping.
 
-## 📁 Project Structure
+## 📁 Project structure
 
 ```text
 filesure/
-│
 ├── app/
 │   ├── main.py
 │   ├── models.py
 │   ├── services.py
 │   ├── company_lookup.py
-│   │
 │   ├── validators/
 │   │   ├── cin_validator.py
 │   │   └── llpin_validator.py
-│   │
 │   ├── data/
 │   │   ├── states.py
 │   │   └── company_types.py
-│   │
 │   ├── templates/
 │   │   └── index.html
-│   │
 │   └── static/
 │       ├── css/
 │       │   └── style.css
 │       └── js/
 │           └── app.js
-│
 ├── tests/
 ├── requirements.txt
 ├── .env.example
@@ -225,30 +197,26 @@ filesure/
 └── README.md
 ```
 
-## 🎯 Project Goals
+## 🎯 What this project demonstrates
 
-FileSure was built to explore practical backend development concepts:
-
-- Designing RESTful APIs with FastAPI.
-- Implementing structured input validation.
-- Working with external government datasets.
-- Handling API failures and lookup limitations.
-- Separating validation logic from data enrichment.
-- Building a simple frontend integrated with a Python backend.
+- Building REST APIs with FastAPI.
+- Structuring and validating user input.
+- Separating validation logic from external data lookup.
+- Integrating a government open-data API.
+- Handling external API failures and lookup limitations.
+- Connecting a browser interface to a Python backend.
 
 ## 👨‍💻 Author
 
-**Raghav Mandloi**
+**Raghav Mandloi**  
+B.Tech, Computer Science & Engineering
 
-B.Tech Computer Science & Engineering
-
-- GitHub: [@Raghavuchiha](https://github.com/Raghavuchiha)
-- LinkedIn: [Raghav Mandloi](https://www.linkedin.com/in/raghav-mandloi/)
+- [GitHub — @Raghavuchiha](https://github.com/Raghavuchiha)
+- [LinkedIn — Raghav Mandloi](https://www.linkedin.com/in/raghav-mandloi/)
 
 ---
 
-\<p align="center">
-&#x20; \<b>Built with Python, FastAPI and curiosity. 🚀\</b>
-&#x20; \<br/>
-&#x20; ⭐ If you find FileSure interesting, consider giving the repository a star!
-\</p>
+<p align="center">
+  <strong>Built with Python, FastAPI and curiosity. 🚀</strong><br>
+  If you find FileSure useful or interesting, consider starring the repository.
+</p>
